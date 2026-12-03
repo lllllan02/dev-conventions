@@ -8,6 +8,7 @@
 ## 正式
 
 - **R01** [dev-check](skills/dev-check/SKILL.md)：准备说"做完了"之前，按改动影响的范围决定跑哪些检查。
+- **R03** [dev-debug](skills/dev-debug/SKILL.md)：排查 bug、报错、行为不符时，动手修之前先取证确认根因；改两次没好就停。
 - **R07** [dev-test-baseline](skills/dev-test-baseline/SKILL.md)：项目没有检查或检查覆盖不到改动时，找已有检查、做手动验证、提议下一步要建的检查。
 
 ## 草稿
