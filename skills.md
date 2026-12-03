@@ -13,8 +13,7 @@
 
 ## 草稿
 
-- **R06** [ui-redo](skills/ui-redo/SKILL.md)：用户要求重做界面时，先改结构和布局，再改视觉。
-- **R09** [dev-research](skills/dev-research/SKILL.md)：检索调研时，先列方向，按方向换渠道搜，回复里写清覆盖范围。
+暂无。
 
 ## 维护流程
 
