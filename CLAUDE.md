@@ -6,6 +6,7 @@
 - Claude Code 文档 Best practices：https://code.claude.com/docs/en/best-practices （只写 AI 从代码里看不出的、纠正过两次的；不靠 IMPORTANT 强调；不能有例外的用 hook；流程放 skill）
 - Claude Code 文档 Skills：https://code.claude.com/docs/en/skills （平时只加载 description，用到才读正文；disable-model-invocation 只能手动触发；目录可以是软链接）
 - 记录格式参考 ADR（Michael Nygard，https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions ）和 SRE 书的复盘模板（https://github.com/dastergon/postmortem-templates/blob/master/templates/postmortem-template-srebook.md ）
+- skill 写法参考 obra/superpowers 的 writing-skills（description 只写触发条件、先看到出错再写、列借口），其他重点参考见 references.md
 HTML 注释不会进 AI 的上下文，只给维护的人看。
 -->
 
@@ -20,12 +21,14 @@ HTML 注释不会进 AI 的上下文，只给维护的人看。
 
 | 文件 | 何时进你的上下文 | 用途 | 你怎么改 |
 |---|---|---|---|
-| `~/.claude/CLAUDE.md` 的"通用开发规则"一节 | 任何项目的每次会话 | 入口：引入 `rules.md` | 只在用户确认后改 |
+| `~/.claude/CLAUDE.md` 的"通用开发规则"一节 | 任何项目的每次会话 | Claude Code 的入口：引入 `rules.md` | 只在用户确认后改 |
+| `~/.codex/AGENTS.md` | Codex 的每次会话 | Codex 的入口：指向 `rules.md` 的软链接 | 不单独改，改 `rules.md` |
 | `rules.md` | 任何项目的每次会话 | 常驻规则：草稿全文，正式规则的摘要 | 记录时可加草稿；转正、改写、删除要用户确认 |
 | `rules/Rxx.md` | 不自动加载，按 `rules.md` 的链接去读 | 常驻规则里需要例子和边界说明的完整内容 | 转正时写；改动要用户确认 |
 | `skills.md` | 不自动加载 | skill 索引：按正式、草稿分节列出每个 skill，状态以它为准 | 加删 skill、转正时同步改 |
-| `skills/<name>/SKILL.md` | description 每次会话都在；正文在用到时加载 | 所有项目用的按需流程。经 `~/.claude/skills/` 下的软链接生效 | 转正或改形式时写；改动要用户确认 |
+| `skills/<name>/SKILL.md` | description 每次会话都在；正文在用到时加载 | 所有项目用的按需流程。经 `~/.claude/skills/`（Claude Code）和 `~/.agents/skills/`（Codex）下的软链接生效 | 转正或改形式时写；改动要用户确认 |
 | `.claude/skills/<name>/SKILL.md` | 只在本仓库里，用户输入 `/name` 时加载 | 本仓库的维护流程：检查、转正 | 按用户的要求改 |
+| `references.md` | 不自动加载，检查、转正时读 | 重点参考的外部项目：借鉴什么、不借鉴什么，以及还没收的候选约束 | 检索到值得长期跟的项目时加；增删写日期 |
 | `records/Rxx.md` | 不自动加载，记录、检查、转正时读 | 每条约束的理由、参考、取舍和记录，删除后也保留 | 理由、参考、取舍可以更新；记录只追加 |
 | 本文件 | 在本仓库里时自动加载 | 收录范围、形式怎么选、怎么写、淘汰 | 按用户的要求改 |
 | `README.md` | 不加载 | 给人看的说明 | 按用户的要求改，不写对 AI 的指令 |
@@ -33,7 +36,7 @@ HTML 注释不会进 AI 的上下文，只给维护的人看。
 - 记录的流程在 `skills/conventions-record/SKILL.md`，任何项目都会用到，所以放在全局 skill 里，不写在本文件。
 - 只保留在发挥作用的文档。不写工具科普，需要时链接官方文档。
 - 同一件事只写在一处。增删文件或改变文件的用途时，同步改本表和 `README.md` 的"各文件怎么发挥作用"。
-- 新增或改名 `skills/` 下的 skill，同步 `~/.claude/skills/` 下的软链接。改了文件的路径或用途，grep 一遍 `~/.claude`，看入口和全局 hook 有没有引用旧路径。
+- 新增或改名 `skills/` 下的 skill，同步 `~/.claude/skills/` 和 `~/.agents/skills/` 下的软链接。改了文件的路径或用途，grep 一遍 `~/.claude`，看入口和全局 hook 有没有引用旧路径。
 
 ## 收录范围
 
@@ -96,7 +99,9 @@ skill 的状态以 `skills.md` 写在哪一节为准，另外在 skill 里写两
 - **例子**：典型情况各一行，至少包含一个边界情况。
 - **输出**：要求在回复里写东西的，给一个样例。
 
-只写怎么做，不写理由和来源，那些放 `records/`。skill 的 frontmatter 写 `name` 和 `description`；description 先写什么时候用，再写做什么，因为 AI 靠它决定加载。样板见 [skills/dev-check/SKILL.md](skills/dev-check/SKILL.md)。
+记录里写过 AI 实际做错的正式 rule 和 skill，加一节**常见借口**：每行写 AI 当时凭什么那样做（从记录的"原因"里取，不编），和对应的步骤。没有这类记录的不加。
+
+只写怎么做，不写理由和来源，那些放 `records/`。skill 的 frontmatter 写 `name` 和 `description`。description 只写什么时候用：触发的场景、症状、用户会说的话，末尾写效力。不写步骤和流程摘要，否则 AI 会照着摘要做、跳过正文。样板见 [skills/dev-debug/SKILL.md](skills/dev-debug/SKILL.md)。
 
 ## 检查和转正
 
@@ -107,10 +112,11 @@ skill 的状态以 `skills.md` 写在哪一节为准，另外在 skill 里写两
 正式规则转正后同类问题还反复出现，按顺序排查，结论给用户：
 
 1. `rules.md` 是否太长，这条被淹没了：先精简。
-2. 摘要或 skill 的 description 是否没让 AI 去读完整内容，或写得不够具体：改写。
-3. 这件事是否不能有例外：建议在相关项目里做成 hook，本仓库的规则保留或删除由用户定。
+2. 摘要或 skill 的 description 是否没让 AI 去读完整内容，或写得不够具体：改写。description 写了流程摘要的，删掉摘要只留触发条件。
+3. 违规时 AI 的说法是否已列进"常见借口"：没有的补上。
+4. 这件事是否不能有例外：建议在相关项目里做成 hook，本仓库的规则保留或删除由用户定。
 
-删除时，从 `rules.md` 移除，删掉 `rules/Rxx.md` 或 skill 目录和它的软链接；`records/Rxx.md` 保留，标题后加"（已删除）"，追加一条`删除`记录写日期和理由。编号不复用。
+删除时，从 `rules.md` 移除，删掉 `rules/Rxx.md` 或 skill 目录和它在 `~/.claude/skills/`、`~/.agents/skills/` 下的软链接；`records/Rxx.md` 保留，标题后加"（已删除）"，追加一条`删除`记录写日期和理由。编号不复用。
 
 ## 提交
 

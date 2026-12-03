@@ -1,6 +1,6 @@
 ---
 name: dev-test-baseline
-description: 项目没有检查命令、没有测试，或者检查覆盖不到这次改动时用。先找已有检查，再跑语言自带检查和手动验证，判断项目阶段并提议下一步要建的一项检查。对应 dev-conventions 的 R07（正式）。
+description: 项目没有检查命令、没有测试，或已有检查覆盖不到这次改动时用。对应 dev-conventions 的 R07（正式）。
 ---
 
 # R07 项目逐步建立检查

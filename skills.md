@@ -1,6 +1,6 @@
 # skill 索引
 
-`skills/` 下所有 skill 的状态以本页为准，分节和 `rules.md` 一样。本页不进 AI 的上下文：AI 靠每个 skill 的 description 决定加载，状态看 description 末尾的"（草稿）""（正式）"。
+`skills/` 下所有 skill 的状态以本页为准，分节和 `rules.md` 一样。本页不进 AI 的上下文：AI 靠每个 skill 的 description 决定加载，description 只写什么时候用，状态看它末尾的"（草稿）""（正式）"。Claude Code 经 `~/.claude/skills/`、Codex 经 `~/.agents/skills/` 的软链接加载。
 
 - **正式**：照做，只让位于用户当次的指示和项目自己写明的做法。
 - **草稿**：默认照做，让位于项目自己的规则和用户指示。

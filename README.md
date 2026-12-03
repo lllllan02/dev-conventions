@@ -37,17 +37,19 @@ AI 在每一步的具体做法写在 [CLAUDE.md](CLAUDE.md)。
 
 - **常驻规则**（`rules.md`）：每次会话都加载，只放任何时候都适用、一两句说得清的。越少越容易被遵守。
 - **skill**（`skills/`）：平时只加载一句描述，用到时才读正文。放只在特定时刻用到的步骤和判断表，比如"完成前怎么分级检查"。
-- **hook**：唯一能强制执行的形式，由各项目自己做，本仓库只记录。
+- **hook**：唯一能强制执行的形式，由各项目自己做，本仓库只记录。例外是全局的 `~/.claude/hooks/remind-conventions.sh`：我的话像是纠正时，提醒 AI 考虑记一笔，只提醒不写入。
 
 | 文件 | 谁读 | 什么时候进 AI 的上下文 | 起什么作用 | 谁改 |
 |---|---|---|---|---|
-| `~/.claude/CLAUDE.md`（不在本仓库） | AI | 任何项目的每次会话 | 入口：用 `@` 引入 `rules.md` | 我确认后由 AI 改 |
+| `~/.claude/CLAUDE.md`（不在本仓库） | AI | 任何项目的每次会话 | Claude Code 的入口：用 `@` 引入 `rules.md` | 我确认后由 AI 改 |
+| `~/.codex/AGENTS.md`（不在本仓库） | AI | Codex 的每次会话 | Codex 的入口：指向 `rules.md` 的软链接 | 不单独改 |
 | `rules.md` | AI、人 | 任何项目的每次会话 | 常驻规则：草稿全文，正式规则的摘要 | AI 记录时加草稿；转正、改写、删除要我确认 |
 | `rules/Rxx.md` | AI、人 | 不自动加载，按 `rules.md` 的链接去读 | 常驻规则的例子和边界说明 | 转正时写，改动要我确认 |
 | `skills.md` | 人 | 不加载 | skill 索引：哪些是正式、哪些是草稿 | AI 加删 skill、转正时同步改 |
-| `skills/<name>/SKILL.md` | AI、人 | 描述每次都在，正文用到时加载；经 `~/.claude/skills/` 的软链接对所有项目生效 | 按需流程：完成前检查（dev-check）、建检查（dev-test-baseline）、排查根因（dev-debug）、往本仓库记录（conventions-record） | 转正或改形式时写，改动要我确认 |
+| `skills/<name>/SKILL.md` | AI、人 | 描述每次都在，正文用到时加载；经 `~/.claude/skills/`（Claude Code）和 `~/.agents/skills/`（Codex）的软链接对所有项目生效 | 按需流程：完成前检查（dev-check）、建检查（dev-test-baseline）、排查根因（dev-debug）、往本仓库记录（conventions-record） | 转正或改形式时写，改动要我确认 |
 | `.claude/skills/<name>/SKILL.md` | AI | 只在本仓库，我输入 `/conventions-review`、`/conventions-promote` 时 | 维护流程：检查、转正 | 我提出，AI 改 |
 | `CLAUDE.md` | AI | 在本仓库里工作时自动加载 | 维护约束：收什么、形式怎么选、怎么写、淘汰 | 我提出，AI 改 |
+| `references.md` | AI、人 | 不自动加载，检查、转正时读 | 重点参考的外部规则项目：借鉴什么、不借鉴什么，还没收的候选约束 | AI 检索到值得长期跟的项目时加 |
 | `records/Rxx.md` | AI、人 | 不自动加载，记录、检查、转正时才读 | 每条约束一个文件：理由、参考、取舍和记录。删除后也保留 | AI 追加记录，不改写旧记录 |
 | `README.md` | 人 | 不加载 | 说明仓库是什么、怎么用 | 我提出，AI 改 |
 
@@ -55,9 +57,9 @@ AI 在每一步的具体做法写在 [CLAUDE.md](CLAUDE.md)。
 
 1. 在任意项目里开会话，AI 通过入口读到 `rules.md`，同时看到各 skill 的描述。
 2. 到了 skill 适用的时刻（比如准备说"做完了"），AI 加载对应 skill 照做。
-3. 出了问题、被我纠正、或某条草稿不适用时，AI 用 conventions-record skill 往本仓库记一笔，然后回到原任务。
+3. 出了问题、被我纠正、或某条草稿不适用时，AI 用 conventions-record skill 往本仓库记一笔，然后回到原任务。我的话像是纠正时，全局 hook 会提醒它。
 4. 我说"检查一下规范"时，AI 按 conventions-review 给出合并、改形式、转正、淘汰的建议，我逐条决定。
-5. 转正时 AI 按 conventions-promote 检索、取舍，并决定写成常驻规则还是 skill。改动下次开会话就生效。
+5. 转正时 AI 按 conventions-promote 先看 `references.md`、再检索、取舍，决定写成常驻规则还是 skill，并开子 agent 用实际出过错的场景验证新规则。改动下次开会话就生效。
 
 编号跟着约束走：一条约束无论是常驻规则还是 skill，都用同一个 Rxx，理由和记录都在 `records/Rxx.md`。
 

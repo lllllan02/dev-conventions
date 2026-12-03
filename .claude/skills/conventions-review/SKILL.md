@@ -1,6 +1,6 @@
 ---
 name: conventions-review
-description: 用户说"检查一下规范""整理草稿"时用。盘点 dev-conventions 的规则和 skill，给出合并、改形式、转正、淘汰的建议清单。
+description: 用户说"检查一下规范""整理草稿"时用。
 disable-model-invocation: true
 ---
 
@@ -17,5 +17,7 @@ disable-model-invocation: true
 7. 列出改写候选：`不适用`记录比`出现`多的草稿。
 8. 列出淘汰候选：两个月没有新记录的草稿；转正后同类问题又出现两次以上的正式规则。
 9. `rules.md` 超过 30 行，或 skill 超过 10 个时，提出合并或删减。
-10. 核对 `~/.claude/skills/` 下的软链接和 `skills/` 下的目录一一对应；`skills.md` 列出的和 `skills/`、`.claude/skills/` 下的目录一一对应；每个 skill 在 `skills.md` 的分节、description 末尾和正文第一段写的状态一致。
-11. 合并、改写草稿、补"待补"可以直接做；转正、改形式、淘汰、改正式规则等用户逐条确认。改形式的，在 `records/Rxx.md` 追加一条`改形式`记录。
+10. 核对 `~/.claude/skills/` 和 `~/.agents/skills/` 下的软链接都和 `skills/` 下的目录一一对应，`~/.codex/AGENTS.md` 指向 `rules.md`；`skills.md` 列出的和 `skills/`、`.claude/skills/` 下的目录一一对应；每个 skill 在 `skills.md` 的分节、description 末尾和正文第一段写的状态一致。
+11. 核对每个 skill 的 description 只写触发条件、没写流程摘要。
+12. 看 `references.md` 的"候选"：本仓库记录里出现了对应问题的，列为新草稿候选。
+13. 合并、改写草稿、补"待补"可以直接做；转正、改形式、淘汰、改正式规则等用户逐条确认。改形式的，在 `records/Rxx.md` 追加一条`改形式`记录。

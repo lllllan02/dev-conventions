@@ -1,6 +1,6 @@
 ---
 name: conventions-record
-description: 在任何项目里，遇到值得约束的问题或错误、被用户纠正、已有规则管的事又出了问题、某条草稿对不上当前情况，或用户说"记进规范"时用。往 dev-conventions 仓库记一笔，记完回到原任务。
+description: 在任何项目里，遇到值得约束的问题或错误、被用户纠正、已有规则管的事又出了问题、某条草稿对不上当前情况，或用户说"记进规范"时用。
 ---
 
 # 往 dev-conventions 记一笔
@@ -12,7 +12,7 @@ description: 在任何项目里，遇到值得约束的问题或错误、被用�
 1. 在 `rules.md` 和 `skills/` 里找同类，草稿和正式都找（skill 看 `skills.md`）。有就在 `records/Rxx.md` 的"记录"下追加一条。
 2. 没有同类就新建草稿，编号取 `records/` 里现有最大号 +1，新建 `records/Rxx.md`。形式二选一，拿不准的选第一种：
     - 一两句说得清的：在 `rules.md` 的"草稿"里加一句。
-    - 本身就是一套步骤、只在特定时刻用到的：建草稿 skill `skills/<name>/SKILL.md`，在 `~/.claude/skills/` 下建软链接，并在 `skills.md` 的"草稿"里加一行。frontmatter 写 `name` 和 `description`（先写什么时候用，末尾写"对应 dev-conventions 的 Rxx（草稿）"）；正文第一段写"草稿：默认照做，让位于项目自己的规则和用户指示"，后面写已知的步骤，不完整也行。
+    - 本身就是一套步骤、只在特定时刻用到的：建草稿 skill `skills/<name>/SKILL.md`，在 `~/.claude/skills/` 和 `~/.agents/skills/` 下建软链接，并在 `skills.md` 的"草稿"里加一行。frontmatter 写 `name` 和 `description`（只写什么时候用，不写步骤，末尾写"对应 dev-conventions 的 Rxx（草稿）"）；正文第一段写"草稿：默认照做，让位于项目自己的规则和用户指示"，后面写已知的步骤，不完整也行。
 3. 想不清怎么约束的，草稿写成"遇到 X 时先停下来问用户"。
 4. 在回复末尾用一句话告诉用户记了哪条。
 
