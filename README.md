@@ -45,7 +45,7 @@ AI 在每一步的具体做法写在 [CLAUDE.md](CLAUDE.md)。
 | `rules.md` | AI、人 | 任何项目的每次会话 | 常驻规则：草稿全文，正式规则的摘要 | AI 记录时加草稿；转正、改写、删除要我确认 |
 | `rules/Rxx.md` | AI、人 | 不自动加载，按 `rules.md` 的链接去读 | 常驻规则的例子和边界说明 | 转正时写，改动要我确认 |
 | `skills.md` | 人 | 不加载 | skill 索引：哪些是正式、哪些是草稿 | AI 加删 skill、转正时同步改 |
-| `skills/<name>/SKILL.md` | AI、人 | 描述每次都在，正文用到时加载；经 `~/.claude/skills/` 的软链接对所有项目生效 | 按需流程：完成前检查（dev-check）、建检查（dev-test-baseline）、重做界面（ui-redo）、往本仓库记录（conventions-record） | 转正或改形式时写，改动要我确认 |
+| `skills/<name>/SKILL.md` | AI、人 | 描述每次都在，正文用到时加载；经 `~/.claude/skills/` 的软链接对所有项目生效 | 按需流程：完成前检查（dev-check）、建检查（dev-test-baseline）、重做界面（ui-redo）、检索调研（dev-research）、往本仓库记录（conventions-record） | 转正或改形式时写，改动要我确认 |
 | `.claude/skills/<name>/SKILL.md` | AI | 只在本仓库，我输入 `/conventions-review`、`/conventions-promote` 时 | 维护流程：检查、转正 | 我提出，AI 改 |
 | `CLAUDE.md` | AI | 在本仓库里工作时自动加载 | 维护约束：收什么、形式怎么选、怎么写、淘汰 | 我提出，AI 改 |
 | `records/Rxx.md` | AI、人 | 不自动加载，记录、检查、转正时才读 | 每条约束一个文件：理由、参考、取舍和记录。删除后也保留 | AI 追加记录，不改写旧记录 |
